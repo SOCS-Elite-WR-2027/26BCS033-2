@@ -4,6 +4,26 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [2d980ad] - 2026-12-29 14:16:03 IST
+
+- **Progression**: `39bc35e` --> `68e3b1d` --> `2d980ad`
+- **Old Commit Hash**: `39bc35e`
+- **New Commit Hash**: `2d980ad`
+- **Timestamp (IST)**: `2026-12-29 14:16:03 IST`
+- **Commit Message**: `feat(ui): add SnakeSafe onboarding screen and update bottom navigation`
+
+### Progression Summary
+Added `OnboardingScreen` with the SnakeSafe logo, safety notice explaining photo-ID limitations, and a no-registration continue flow.
+Updated the bottom navigation bar to Home, Identify, Rescuers, Encyclopedia, and Settings.
+Routed the Home dashboard's First Aid quick action directly to `FirstAidScreen`.
+
+### Keylogger Report
+Local keylogger session logs remain stored in `setup/keylogger/Windows/logs/`.
+No sensitive keylogger contents were staged or committed.
+This commit captures the onboarding and navigation milestone cleanly.
+
+---
+
 ## [39bc35e] - 2026-12-29 14:04:22 IST
 
 - **Progression**: `c40438d` --> `eb7d524` --> `39bc35e`
