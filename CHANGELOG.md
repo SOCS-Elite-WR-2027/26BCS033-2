@@ -4,6 +4,26 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [c40438d] - 2026-12-29 13:56:54 IST
+
+- **Progression**: `b645c1c` --> `c40438d`
+- **Old Commit Hash**: `b645c1c`
+- **New Commit Hash**: `c40438d`
+- **Timestamp (IST)**: `2026-12-29 13:56:54 IST`
+- **Commit Message**: `initial commit`
+
+### Progression Summary
+Moved the `commit-progression-changelog-builder` skill from `setup/.agents/` to the root `.agents/` directory.
+Updated `opencode.json`, `setup/AGENTS.md`, and `setup/COMMIT_COMMAND.md` to reference `.agents/skills/`.
+Committed the compiled Windows keylogger binary (`klog_logger.exe`) and its initial session log file.
+
+### Keylogger Report
+Active keylogger session recorded in `setup/keylogger/Windows/logs/2026-12-29__13-49-32.log`.
+The log shows Git configuration commands (`git config`, `git remote set-url origin`), staging (`git add .`), and typing the commit message `initial commit`.
+It also reflects brief browser lookups regarding GitHub folders and switching between VS Code, Chrome, and WhatsApp.
+
+---
+
 ## [09dc4cf] - 2026-12-29 12:46:43 IST
 
 - **Progression**: `66c7859` --> `d0e0a08` --> `09dc4cf`
