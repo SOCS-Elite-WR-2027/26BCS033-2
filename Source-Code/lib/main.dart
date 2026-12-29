@@ -4,8 +4,10 @@ import 'l10n/app_localizations.dart';
 import 'providers/app_state.dart';
 import 'screens/encyclopedia_screen.dart';
 import 'screens/first_aid_screen.dart';
+import 'screens/history_reports_settings_screens.dart';
 import 'screens/home_screen.dart';
 import 'screens/identify_screen.dart';
+import 'screens/onboarding_screen.dart';
 import 'screens/rescuers_screen.dart';
 import 'theme/app_theme.dart';
 
@@ -55,9 +57,15 @@ class MainNavigationShell extends StatefulWidget {
 
 class _MainNavigationShellState extends State<MainNavigationShell> {
   int _index = 0;
+  bool _showOnboarding = true;
 
   @override
   Widget build(BuildContext context) {
+    if (_showOnboarding) {
+      return OnboardingScreen(
+        onContinue: () => setState(() => _showOnboarding = false),
+      );
+    }
     final s = AppStrings.of(context, widget.state.languageCode);
     final screens = [
       HomeScreen(
@@ -65,9 +73,9 @@ class _MainNavigationShellState extends State<MainNavigationShell> {
         onNavigateTab: (i) => setState(() => _index = i),
       ),
       IdentifyScreen(state: widget.state),
-      EncyclopediaScreen(state: widget.state),
       RescuersScreen(state: widget.state),
-      FirstAidScreen(state: widget.state),
+      EncyclopediaScreen(state: widget.state),
+      SettingsScreen(state: widget.state),
     ];
 
     return Scaffold(
@@ -87,19 +95,19 @@ class _MainNavigationShellState extends State<MainNavigationShell> {
             label: s.navIdentify,
           ),
           NavigationDestination(
-            icon: const Icon(Icons.menu_book_outlined),
-            selectedIcon: const Icon(Icons.menu_book),
-            label: s.navEncyclopedia,
-          ),
-          NavigationDestination(
             icon: const Icon(Icons.support_agent_outlined),
             selectedIcon: const Icon(Icons.support_agent),
             label: s.navRescuers,
           ),
           NavigationDestination(
-            icon: const Icon(Icons.medical_services_outlined),
-            selectedIcon: const Icon(Icons.medical_services),
-            label: s.navFirstAid,
+            icon: const Icon(Icons.menu_book_outlined),
+            selectedIcon: const Icon(Icons.menu_book),
+            label: s.navEncyclopedia,
+          ),
+          NavigationDestination(
+            icon: const Icon(Icons.settings_outlined),
+            selectedIcon: const Icon(Icons.settings),
+            label: s.settingsTitle,
           ),
         ],
       ),

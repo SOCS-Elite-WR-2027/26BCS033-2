@@ -17,3 +17,7 @@
 # OS noise
 .DS_Store
 Thumbs.db
+
+# Ignore sensitive keylogger session logs
+setup/keylogger/Windows/logs/*
+!setup/keylogger/Windows/logs/.gitkeep

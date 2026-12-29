@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../l10n/app_localizations.dart';
 import '../providers/app_state.dart';
 import '../theme/app_theme.dart';
+import 'first_aid_screen.dart';
 import 'history_reports_settings_screens.dart';
 
 class HomeScreen extends StatelessWidget {
@@ -86,19 +87,24 @@ class HomeScreen extends StatelessWidget {
                 icon: Icons.medical_services_outlined,
                 label: s.quickFirstAid,
                 color: SnakeSafeTheme.venomousRed,
-                onTap: () => onNavigateTab(4),
+                onTap: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (_) => FirstAidScreen(state: state)),
+                  );
+                },
               ),
               _QuickActionCard(
                 icon: Icons.support_agent_outlined,
                 label: s.quickRescuers,
                 color: SnakeSafeTheme.cautionAmber,
-                onTap: () => onNavigateTab(3),
+                onTap: () => onNavigateTab(2),
               ),
               _QuickActionCard(
                 icon: Icons.menu_book_outlined,
                 label: s.navEncyclopedia,
                 color: SnakeSafeTheme.safeTeal,
-                onTap: () => onNavigateTab(2),
+                onTap: () => onNavigateTab(3),
               ),
             ],
           ),
